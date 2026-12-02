@@ -115,6 +115,20 @@ def main():
         f"pitch states ~{stated_kcal} kcal/quarter but computed {kcal / 4:.1f}"
     )
 
+    # --- Cross-check: the pitch's stated ingredient weights must match ---
+    stated_weights = {
+        "chicken mince": 400, "egg white": 100, "parmesan": 30,
+        "oat flour": 50, "passata": 100, "mozzarella": 150,
+        "chicken breast": 80, "turkey pepperoni": 40,
+    }
+    for name, qty in stated_weights.items():
+        assert f"{qty}g {name}" in ENTRY, (
+            f"pitch states wrong weight for {name}: "
+            f"expected '{qty}g {name}' in the entry text"
+        )
+    print("Ingredient-weight cross-check passed — "
+          f"{len(stated_weights)} stated weights match the table.")
+
     # --- Gate: 1-600 chars, UTF-8, not only whitespace ---
     assert 1 <= len(ENTRY) <= 600, f"entry {len(ENTRY)} chars, must be 1-600"
     assert ENTRY.strip(), "entry is only whitespace"
